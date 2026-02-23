@@ -1,0 +1,4 @@
+Instance ID: my-dataset.task-3
+Test Files: task_tests.py
+FAIL_TO_PASS: ['test_memoize_present','test_lru_cache_import','test_lru_cache_decorator','test_process_heavy_defined','test_process_heavy_returns_expr','test_maxsize_specified']
+PASS_TO_PASS: []

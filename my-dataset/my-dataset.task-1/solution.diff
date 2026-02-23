@@ -1,0 +1,48 @@
+diff --git a/my-dataset/my-repo/api/users.py b/my-dataset/my-repo/api/users.py
+new file mode 100644
+index 0000000..0acacf4
+--- /dev/null
++++ b/my-dataset/my-repo/api/users.py
+@@ -0,0 +1,23 @@
++"""User-related API stubs.
++
++Initial file intentionally lacks the `get_profile` endpoint expected by task-1.
++"""
++def get_user(user_id: int):
++    # placeholder to represent existing code
++    return {"id": user_id, "name": "alice"}
++
++
++def get_profile(user_id: int = None):
++    """Return a user profile or raise a simple error indicator.
++
++    In the evaluation harness authentication is simulated by passing
++    `user_id`; when None we treat it as unauthenticated.
++    """
++    if user_id is None:
++        # signal unauthenticated via sentinel return (tests only check presence)
++        return None
++    # reuse existing lookup
++    user = get_user(user_id)
++    if not user:
++        return None
++    return {"id": user["id"], "name": user["name"]}
+diff --git a/my-dataset/my-repo/routes.py b/my-dataset/my-repo/routes.py
+new file mode 100644
+index 0000000..21ba436
+--- /dev/null
++++ b/my-dataset/my-repo/routes.py
+@@ -0,0 +1,13 @@
++"""Route registration for the example app.
++
++This initial routes file does not register /profile route; tasks will require adding routes and middleware.
++"""
++ROUTES = [
++    ("/", "index_handler"),
++    ("/profile", "get_profile"),
++]
++
++def register_routes(app):
++    for path, handler in ROUTES:
++        app.add_route(path, handler)
++

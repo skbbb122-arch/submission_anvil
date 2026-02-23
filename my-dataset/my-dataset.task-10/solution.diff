@@ -1,0 +1,23 @@
+diff --git a/my-dataset/my-repo/serializers.py b/my-dataset/my-repo/serializers.py
+new file mode 100644
+index 0000000..9790df5
+--- /dev/null
++++ b/my-dataset/my-repo/serializers.py
+@@ -0,0 +1,17 @@
++from json import JSONEncoder, dumps as _dumps
++from datetime import datetime
++from decimal import Decimal
++
++
++class CustomJSONEncoder(JSONEncoder):
++    def default(self, obj):
++        if isinstance(obj, Decimal):
++            # convert Decimal to string to preserve precision
++            return str(obj)
++        if isinstance(obj, datetime):
++            return obj.isoformat()
++        return super().default(obj)
++
++
++def dumps(obj):
++    return _dumps(obj, cls=CustomJSONEncoder)

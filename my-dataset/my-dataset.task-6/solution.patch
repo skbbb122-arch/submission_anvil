@@ -1,0 +1,21 @@
+```diff
+# Solution patch for my-dataset.task-6: minimal change derived from oracle
+# Files changed:
+# - my-repo/storage.py
+
+=== FILE: my-repo/storage.py ===
+import threading
+
+_DATA = {}
+_LOCK = threading.Lock()
+
+
+def store(key, value):
+    with _LOCK:
+        _DATA[key] = value
+
+
+def retrieve(key):
+    with _LOCK:
+        return _DATA.get(key)
+```

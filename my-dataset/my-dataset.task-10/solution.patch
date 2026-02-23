@@ -1,0 +1,23 @@
+```diff
+# Solution patch for my-dataset.task-10: minimal change derived from oracle
+# Files changed:
+# - my-repo/serializers.py
+
+=== FILE: my-repo/serializers.py ===
+from json import JSONEncoder, dumps as _dumps
+from datetime import datetime
+from decimal import Decimal
+
+
+class CustomJSONEncoder(JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, Decimal):
+            return str(obj)
+        if isinstance(obj, datetime):
+            return obj.isoformat()
+        return super().default(obj)
+
+
+def dumps(obj):
+    return _dumps(obj, cls=CustomJSONEncoder)
+```

@@ -1,0 +1,13 @@
+diff --git a/my-dataset/my-repo/core/processor.py b/my-dataset/my-repo/core/processor.py
+new file mode 100644
+index 0000000..8a46621
+--- /dev/null
++++ b/my-dataset/my-repo/core/processor.py
+@@ -0,0 +1,7 @@
++from typing import Dict
++
++
++def process_data(data: Dict[str, int]) -> Dict[str, int]:
++    # preserve behavior while adding explicit type annotations
++    result: Dict[str, int] = {k: v for k, v in data.items()}
++    return result

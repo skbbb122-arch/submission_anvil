@@ -1,0 +1,2 @@
+repo,instance_id,base_commit,patch,test_patch,problem_statement,requirements,interface,repo_language,fail_to_pass,pass_to_pass,issue_specificity,issue_categories,before_repo_set_cmd,selected_test_files_to_run
+my-repo,my-dataset.task-2,4e8e50d50cbe074a876f8e6033b67eb162d35f49,, ,"Prevent SQL injection in db.query_user_by_name",pytest,python,python,"test_query_uses_parameters",,high,security|db,,task_tests.py

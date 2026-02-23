@@ -1,0 +1,4 @@
+Instance ID: my-dataset.task-8
+Test Files: task_tests.py
+FAIL_TO_PASS: ['test_export_command_present','test_cli_main_present','test_export_branch_in_code','test_export_writes_file','test_usage_message_present','test_export_return_code_zero']
+PASS_TO_PASS: []

@@ -1,0 +1,21 @@
+diff --git a/my-dataset/my-repo/storage.py b/my-dataset/my-repo/storage.py
+new file mode 100644
+index 0000000..e497ffe
+--- /dev/null
++++ b/my-dataset/my-repo/storage.py
+@@ -0,0 +1,15 @@
++"""Simple storage module. Make operations thread-safe using a lock."""
++import threading
++
++_DATA = {}
++_LOCK = threading.Lock()
++
++
++def store(key, value):
++    with _LOCK:
++        _DATA[key] = value
++
++
++def retrieve(key):
++    with _LOCK:
++        return _DATA.get(key)

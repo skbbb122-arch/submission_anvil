@@ -1,0 +1,17 @@
+diff --git a/my-dataset/my-repo/db.py b/my-dataset/my-repo/db.py
+new file mode 100644
+index 0000000..452081f
+--- /dev/null
++++ b/my-dataset/my-repo/db.py
+@@ -0,0 +1,11 @@
++"""Database helper with an intentionally vulnerable example (string interpolation).
++
++Task 2 will require replacing this pattern with parameterized queries.
++"""
++def query_user_by_name(conn, name):
++    # Use parameterized queries to avoid SQL injection.
++    sql = "SELECT id, name FROM users WHERE name = %s"
++    cur = conn.cursor()
++    # Pass parameters as a sequence to cursor.execute
++    cur.execute(sql, (name,))
++    return cur.fetchall()

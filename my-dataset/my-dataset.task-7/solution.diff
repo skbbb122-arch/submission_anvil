@@ -1,0 +1,39 @@
+diff --git a/my-dataset/my-repo/middleware/__init__.py b/my-dataset/my-repo/middleware/__init__.py
+new file mode 100644
+index 0000000..367bc53
+--- /dev/null
++++ b/my-dataset/my-repo/middleware/__init__.py
+@@ -0,0 +1,4 @@
++"""Middleware package exports."""
++from .ratelimit import RateLimitMiddleware
++
++__all__ = ["RateLimitMiddleware"]
+diff --git a/my-dataset/my-repo/middleware/ratelimit.py b/my-dataset/my-repo/middleware/ratelimit.py
+new file mode 100644
+index 0000000..4fdd81f
+--- /dev/null
++++ b/my-dataset/my-repo/middleware/ratelimit.py
+@@ -0,0 +1,23 @@
++import time
++
++
++class RateLimitMiddleware:
++    """Simple token-bucket like middleware stub used by tasks.
++
++    This middleware is intentionally minimal: it provides a `check` method
++    that callers can call before handling requests.
++    """
++
++    def __init__(self, calls: int = 10, period: float = 1.0):
++        self.calls = calls
++        self.period = period
++        self._timestamps = []
++
++    def allow(self) -> bool:
++        now = time.time()
++        # purge old
++        self._timestamps = [t for t in self._timestamps if now - t < self.period]
++        if len(self._timestamps) < self.calls:
++            self._timestamps.append(now)
++            return True
++        return False

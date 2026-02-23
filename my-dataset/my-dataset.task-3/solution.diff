@@ -1,0 +1,14 @@
+diff --git a/my-dataset/my-repo/utils/cache.py b/my-dataset/my-repo/utils/cache.py
+new file mode 100644
+index 0000000..f38f0c1
+--- /dev/null
++++ b/my-dataset/my-repo/utils/cache.py
+@@ -0,0 +1,8 @@
++"""Utility functions including memoization for expensive computations."""
++from functools import lru_cache
++
++
++@lru_cache(maxsize=256)
++def process_heavy(x):
++    # expensive computation placeholder
++    return x * x

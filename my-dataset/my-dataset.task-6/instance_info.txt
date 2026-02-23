@@ -1,0 +1,4 @@
+Instance ID: my-dataset.task-6
+Test Files: task_tests.py
+FAIL_TO_PASS: ['test_storage_threadsafe','test_lock_defined','test_lock_usage_store','test_lock_usage_retrieve','test_data_var_defined','test_store_assigns']
+PASS_TO_PASS: []

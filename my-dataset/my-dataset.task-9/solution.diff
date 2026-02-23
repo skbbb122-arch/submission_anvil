@@ -1,0 +1,12 @@
+diff --git a/my-dataset/my-repo/worker.py b/my-dataset/my-repo/worker.py
+new file mode 100644
+index 0000000..d88ac75
+--- /dev/null
++++ b/my-dataset/my-repo/worker.py
+@@ -0,0 +1,6 @@
++def work_unit(x):
++    try:
++        return x + 1
++    except (TypeError, ValueError):
++        # handle only expected exceptions explicitly
++        return None

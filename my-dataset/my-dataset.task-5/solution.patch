@@ -1,0 +1,14 @@
+```diff
+# Solution patch for my-dataset.task-5: minimal change derived from oracle
+# Files changed:
+# - my-repo/core/processor.py
+
+=== FILE: my-repo/core/processor.py ===
+from typing import Dict
+
+
+def process_data(data: Dict[str, int]) -> Dict[str, int]:
+    # preserve behavior while adding explicit type annotations
+    result: Dict[str, int] = {k: v for k, v in data.items()}
+    return result
+```

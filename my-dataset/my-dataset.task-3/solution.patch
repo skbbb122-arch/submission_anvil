@@ -1,0 +1,14 @@
+```diff
+# Solution patch for my-dataset.task-3: minimal change derived from oracle
+# Files changed:
+# - my-repo/utils/cache.py
+
+=== FILE: my-repo/utils/cache.py ===
+from functools import lru_cache
+
+
+@lru_cache(maxsize=256)
+def process_heavy(x):
+    # expensive computation placeholder
+    return x * x
+```

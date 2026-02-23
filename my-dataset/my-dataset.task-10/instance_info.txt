@@ -1,0 +1,4 @@
+Instance ID: my-dataset.task-10
+Test Files: task_tests.py
+FAIL_TO_PASS: ['test_custom_encoder_present','test_custom_encoder_class','test_handles_decimal','test_handles_datetime','test_dumps_uses_encoder','test_jsonencoder_import']
+PASS_TO_PASS: []

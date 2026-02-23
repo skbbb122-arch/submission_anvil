@@ -1,0 +1,12 @@
+```diff
+# Solution patch for my-dataset.task-9: minimal change derived from oracle
+# Files changed:
+# - my-repo/worker.py
+
+=== FILE: my-repo/worker.py ===
+def work_unit(x):
+    try:
+        return x + 1
+    except (TypeError, ValueError):
+        return None
+```

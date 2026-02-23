@@ -1,0 +1,4 @@
+Instance ID: my-dataset.task-2
+Test Files: task_tests.py
+FAIL_TO_PASS: ['test_query_uses_parameters','test_uses_cursor_execute','test_passes_parameters_as_sequence','test_select_statement_present','test_cursor_creation_present','test_returns_fetchall']
+PASS_TO_PASS: []
